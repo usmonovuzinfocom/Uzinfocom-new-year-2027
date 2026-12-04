@@ -1,0 +1,214 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #070d19;
+  color: white;
+}
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 75% 50%,
+      #102a36 0%,
+      transparent 45%
+    ),
+    linear-gradient(120deg, #070d19, #0b1425);
+}
+
+.container {
+  min-height: 100vh;
+  max-width: 1500px;
+  margin: auto;
+  padding: 50px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+/* LEFT SIDE */
+.left {
+  width: 48%;
+  animation: appear 1.5s ease;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brand-text {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 10px #168cff50;
+}
+
+.title h1 {
+  font-size: clamp(55px, 6.5vw, 95px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 1.05;
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #a9d8ff,
+    #ffffff
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.year {
+  font-size: 75px;
+  font-weight: 900;
+  letter-spacing: 14px;
+  margin-top: 12px;
+  color: #258eff;
+  text-shadow: 0 0 30px #168cff80;
+}
+
+.decoration {
+  margin-top: 45px;
+  color: #e9c75b;
+  font-size: 27px;
+}
+
+/* RIGHT SIDE & CHRISTMAS TREE */
+.right {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+}
+
+.tree-area {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 480 / 580;
+  align-self: center;
+}
+
+.tree-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.tree-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+/* SNOW */
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.7;
+  animation: snowfall linear infinite;
+}
+
+/* FOOTER */
+.footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #61758e;
+  letter-spacing: 4px;
+}
+
+/* ANIMATIONS */
+@keyframes snowfall {
+  from {
+    transform: translateY(-10px);
+  }
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+  .container {
+    flex-direction: column;
+    padding: 50px 15px;
+    gap: 20px;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+  }
+
+  .left {
+    text-align: center;
+  }
+
+  .brand {
+    justify-content: center;
+    margin-bottom: 25px;
+  }
+
+  .brand-text {
+    font-size: 18px;
+  }
+
+  .title h1 {
+    font-size: 52px;
+  }
+
+  .year {
+    font-size: 50px;
+  }
+
+  .tree-area {
+    width: min(100%, 420px);
+  }
+
+  .footer {
+    position: relative;
+    padding: 15px;
+  }
+}
